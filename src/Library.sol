@@ -33,12 +33,7 @@ contract Library {
 
     function addBook(string calldata title, string calldata author) external returns (uint256) {
         uint256 id = _nextBookId;
-        _books[id] = Book({
-            id: id,
-            title: title,
-            author: author,
-            status: BookStatus.Available
-        });
+        _books[id] = Book({id: id, title: title, author: author, status: BookStatus.Available});
         _nextBookId++;
 
         emit BookAdded(id, title, author);
